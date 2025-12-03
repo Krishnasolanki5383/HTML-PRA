@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3x2 Flex Layout</title>
+
+  <style>
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      width: 600px;      
+      height: 400px;     
+      gap: 10px;          
+    }
+
+    .box {
+      flex: 1 0 calc(33.333% - 10px); 
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-family: sans-serif;
+      border-radius: 8px;
+    }
+
+    .b1 { background: #e74c3c; }
+    .b2 { background: #3498db; }
+    .b3 { background: #2ecc71; }
+    .b4 { background: #9b59b6; }
+    .b5 { background: #f1c40f; color: black; }
+    .b6 { background: #e67e22; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="box b1"></div>
+    <div class="box b2"></div>
+    <div class="box b3"></div>
+    <div class="box b4"></div>
+    <div class="box b5"></div>
+    <div class="box b6"></div>
+  </div>
+</body>
+</html>

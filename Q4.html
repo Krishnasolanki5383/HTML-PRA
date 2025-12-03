@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter with LocalStorage</title>
+
+  <style>
+    .counter-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 2rem;
+      margin: 40px;
+      font-family: sans-serif;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="counter-box">
+    <button id="minus">−</button>
+    <span id="count">0</span>
+    <button id="plus">+</button>
+  </div>
+
+  <script>
+    let count = parseInt(localStorage.getItem("countValue")) || 0;
+
+    const countDisplay = document.getElementById("count");
+    const plusBtn = document.getElementById("plus");
+    const minusBtn = document.getElementById("minus");
+
+    countDisplay.textContent = count;
+
+    plusBtn.addEventListener("click", () => {
+      count++;
+      countDisplay.textContent = count;
+      localStorage.setItem("countValue", count);
+    });
+
+    minusBtn.addEventListener("click", () => {
+      count--;
+      countDisplay.textContent = count;
+      localStorage.setItem("countValue", count);
+    });
+  </script>
+
+</body>
+</html>
